@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AgriNova — Project Execution Guide & Implementation Plan</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    @page {
+      size: A4;
+      margin: 14mm 12mm 14mm 12mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.55;
+      font-size: 10pt;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .avoid-break {
+      page-break-inside: avoid;
+    }
+
+    /* Header & Branding Colors */
+    :root {
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-light: #dcfce7;
+      --accent: #0284c7;
+      --amber: #d97706;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+    }
+
+    /* Cover Page */
+    .cover-container {
+      height: 100%;
+      min-height: 250mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 30mm 15mm 20mm 15mm;
+      border: 2px solid #bbf7d0;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 40%, #f8fafc 100%);
+      position: relative;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: #15803d;
+      color: #ffffff;
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      margin-bottom: 20px;
+    }
+
+    .cover-title {
+      font-size: 28pt;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .cover-title span {
+      color: #15803d;
+    }
+
+    .cover-subtitle {
+      font-size: 13pt;
+      font-weight: 500;
+      color: #475569;
+      line-height: 1.45;
+      margin-bottom: 30px;
+    }
+
+    .cover-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 15px;
+      margin-bottom: 35px;
+    }
+
+    .cover-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .cover-pill b {
+      display: block;
+      color: #15803d;
+      font-size: 9pt;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .cover-pill span {
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+
+    .cover-footer {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+
+    /* Typography & Hierarchy */
+    h1, h2, h3, h4 {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 18pt;
+      border-bottom: 2px solid #16a34a;
+      padding-bottom: 6px;
+      margin-top: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2 {
+      font-size: 13pt;
+      color: #15803d;
+      margin-top: 16px;
+      margin-bottom: 8px;
+      border-left: 3px solid #16a34a;
+      padding-left: 8px;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      color: #0f172a;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    p {
+      margin-bottom: 9px;
+      color: #334155;
+    }
+
+    /* Cards & Containers */
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .card-primary {
+      border-left: 4px solid #16a34a;
+      background: #f0fdf4;
+    }
+
+    .card-accent {
+      border-left: 4px solid #0284c7;
+      background: #f0f9ff;
+    }
+
+    .card-amber {
+      border-left: 4px solid #d97706;
+      background: #fffbeb;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      margin-bottom: 14px;
+      font-size: 8.5pt;
+    }
+
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #fcfdfe;
+    }
+
+    /* Code Blocks */
+    pre, code {
+      font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+      font-size: 8pt;
+    }
+
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 8px 0 12px 0;
+      line-height: 1.45;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    /* Screenshots & Images */
+    .screenshot-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px 0 14px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      background: #f8fafc;
+    }
+
+    .screenshot-header {
+      background: #e2e8f0;
+      padding: 5px 12px;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .screenshot-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .screenshot-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .screenshot-caption {
+      padding: 6px 12px;
+      font-size: 7.5pt;
+      color: #64748b;
+      background: #ffffff;
+      border-top: 1px solid #f1f5f9;
+      font-style: italic;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-green { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+    .badge-blue { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .badge-amber { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+
+    /* Flow / Step List */
+    .step-list {
+      list-style: none;
+      counter-reset: step-counter;
+      margin: 10px 0;
+    }
+
+    .step-list li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 36px;
+      margin-bottom: 12px;
+    }
+
+    .step-list li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 9pt;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 9.5pt;
+      margin-bottom: 2px;
+    }
+
+    .step-desc {
+      font-size: 8.5pt;
+      color: #475569;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 1: COVER PAGE                                        -->
+  <!-- ========================================================= -->
+  <div class="cover-container">
+    <div>
+      <span class="cover-badge">Official Capstone Technical Specification</span>
+      <h1 class="cover-title" style="border:none; margin:0; padding:0;">
+        🌱 AgriNova Platform<br>
+        <span>Execution Guide & Implementation Blueprint</span>
+      </h1>
+      <p class="cover-subtitle">
+        A Complete Step-by-Step Technical Manual for Running, Evaluating, Testing, and Implementing the Smart Agricultural Resource Sharing Platform across Rural Village Clusters.
+      </p>
+
+      <div class="cover-pill-grid">
+        <div class="cover-pill">
+          <b>⚡ Zero-Config Execution</b>
+          <span>Run instantly in any browser via standalone <code>index.html</code> with mock datastores.</span>
+        </div>
+        <div class="cover-pill">
+          <b>🚀 Full-Stack REST API</b>
+          <span>Node.js & Express service with JWT authentication, RBAC, and JSON file persistence.</span>
+        </div>
+        <div class="cover-pill">
+          <b>📍 Haversine Geolocation Engine</b>
+          <span>Great-circle distance algorithm ($R=6,371$ km) with tractor transit estimations.</span>
+        </div>
+        <div class="cover-pill">
+          <b>🛡️ Zero Platform Fee Policy</b>
+          <span>100% direct provider payouts held securely in simulated escrow ledger.</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; margin-bottom: 20px;">
+        <h4 style="font-size: 9.5pt; color: #0f172a; margin-bottom: 6px;">Document Metadata & Implementation Scope:</h4>
+        <div class="grid-2" style="font-size: 8.5pt; color: #475569;">
+          <div>• <b>Document Version:</b> 2.4.0 (Production Blueprint)</div>
+          <div>• <b>Project Type:</b> Agricultural Resource Sharing SaaS</div>
+          <div>• <b>Target Roles:</b> Farmer, Equipment Owner, Worker, Supplier, Admin</div>
+          <div>• <b>Supported Languages:</b> English, Hindi (हिंदी), Telugu (తెలుగు)</div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <span><b>AgriNova Platform Systems</b> • Rural Digital Agriculture Initiative</span>
+        <span>Generated for Main Project Workspace</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 2: TABLE OF CONTENTS & EXECUTIVE SUMMARY             -->
+  <!-- ========================================================= -->
+  <h1>📑 Table of Contents & Executive Summary</h1>
+
+  <div class="grid-2" style="margin-top: 10px; margin-bottom: 16px;">
+    <div class="card" style="margin: 0;">
+      <h3 style="color: #15803d; margin-top: 0;">Table of Contents</h3>
+      <ol style="margin-left: 18px; font-size: 8.5pt; color: #334155; line-height: 1.7;">
+        <li><b>Executive Summary & System Architecture</b></li>
+        <li><b>Complete Repository Structure Walkthrough</b></li>
+        <li><b>How to Execute the Project (3 Methods)</b>
+          <ul style="margin-left: 14px; list-style-type: circle;">
+            <li>Method 1: Instant Browser Evaluation (Zero Install)</li>
+            <li>Method 2: Node.js & Express REST API Server</li>
+            <li>Method 3: Docker & Docker Compose Container</li>
+          </ul>
+        </li>
+        <li><b>User Role Portals & Interactive Workflows</b></li>
+        <li><b>High-Resolution Visual UI Screenshots</b></li>
+        <li><b>Core Algorithmic Logic & Mathematical Models</b></li>
+        <li><b>Step-by-Step 5-Phase Implementation Plan</b></li>
+        <li><b>Automated Test Suite & Verification Results</b></li>
+        <li><b>Production Deployment & Troubleshooting Guide</b></li>
+      </ol>
+    </div>
+
+    <div class="card card-primary" style="margin: 0;">
+      <h3 style="color: #15803d; margin-top: 0;">Executive Summary</h3>
+      <p style="font-size: 8.5pt;">
+        Smallholder farmers in rural regions face critical barriers: <b>unaffordable equipment capital costs</b>, <b>severe seasonal labor shortages during harvesting</b>, <b>idle private machinery (60-75% idle year-round)</b>, and <b>geographic information asymmetry</b>.
+      </p>
+      <p style="font-size: 8.5pt;">
+        <b>AgriNova</b> solves this by introducing a <b>Village-to-Village Resource Sharing Engine</b>. Geographically clustered settlements (Village A, B, C, D) are linked via GPS geodesic coordinates. When equipment is booked locally, the platform queries neighboring villages within a configurable 1–50 km radius.
+      </p>
+      <div style="margin-top: 6px;">
+        <span class="badge badge-green">0% Platform Fee</span>
+        <span class="badge badge-blue">100% Escrow Payout</span>
+        <span class="badge badge-amber">i18n Trilingual</span>
+      </div>
+    </div>
+  </div>
+
+  <h2>System Architecture & Technology Stack</h2>
+  <p>The platform follows a clean, decoupled architecture enabling both standalone client evaluation and full-stack API integration:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Layer</th>
+        <th style="width: 25%;">Technology</th>
+        <th>Architectural Role & Scope</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Frontend SPA</b></td>
+        <td>HTML5, Tailwind CSS, Vanilla ES6+</td>
+        <td>Single-page application with frosted glassmorphism styling, role switcher, dynamic i18n translation, and responsive cards.</td>
+      </tr>
+      <tr>
+        <td><b>Backend API</b></td>
+        <td>Node.js, Express.js (ES Modules)</td>
+        <td>RESTful microservice handling user authentication, equipment catalog, double-booking validation, and admin analytics.</td>
+      </tr>
+      <tr>
+        <td><b>Data Store</b></td>
+        <td>JSON File Store (<code>store.json</code>)</td>
+        <td>File-backed persistence maintaining users, machinery fleet, workers, seeds, bookings, and audit records.</td>
+      </tr>
+      <tr>
+        <td><b>Localization</b></td>
+        <td>Custom Reactive i18n Engine</td>
+        <td>Instant zero-reload switching between <b>English (en)</b>, <b>Hindi (hi)</b>, and <b>Telugu (te)</b>.</td>
+      </tr>
+      <tr>
+        <td><b>Containerization</b></td>
+        <td>Docker & Docker Compose</td>
+        <td>Containerized packaging (<code>node:20-alpine</code>) exposing port 5000 with volume-mounted persistence.</td>
+      </tr>
+      <tr>
+        <td><b>Testing</b></td>
+        <td>Node Test Runner (Custom Assertions)</td>
+        <td>Unit tests for Haversine math, double-booking interval collision, and zero platform fee ledger.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 3: CODEBASE REPOSITORY STRUCTURE                     -->
+  <!-- ========================================================= -->
+  <div class="page-break"></div>
+  <h1>📁 Complete Repository Codebase Breakdown</h1>
+  <p>The project codebase is organized into clean, modular directories separation of concerns between client presentation, server logic, data storage, and automated quality assurance:</p>
+
+  <div class="card avoid-break">
+    <pre><code>FIE AGRINOVA/
+│
+├── index.html                                   # Complete Frontend SPA (HTML5, Tailwind CSS, State Engine, i18n)
+├── README.md                                    # Quick Start Guide, Module Specifications & API documentation
+├── agrinova_specifications_and_architecture.md  # Comprehensive Capstone System Architecture Blueprint (517 lines)
+├── Dockerfile                                   # Alpine Node.js Container Definition
+├── docker-compose.yml                           # Docker Compose orchestration with data volume persistence
+│
+├── assets/
+│   └── images/                                  # Verified High-Resolution Agricultural Machinery Imagery
+│       ├── john_deere_tractor.jpg               # Green 75 HP 4WD John Deere Agricultural Tractor
+│       ├── mahindra_red_tractor.jpg             # Red 45 HP Mahindra DI Tractor Plowing Farmland
+│       ├── sonalika_blue_tractor.jpg            # Modern Heavy-Duty Farm Tractor
+│       ├── combine_harvester.jpg                # Self-Propelled Combine Harvester Cutting Wheat
+│       ├── rotary_tiller.jpg                    # Heavy-Duty Tractor Rotavator / Rotary Tiller
+│       ├── power_sprayer.jpg                    # Tractor-Mounted Boom Pressure Sprayer
+│       ├── thresher.jpg                         # Multi-Crop Agricultural Grain Threshing Machine
+│       ├── screenshot_landing.png               # High-Definition Screenshot of Landing & Live Network
+│       ├── screenshot_farmer_machinery.png      # High-Definition Screenshot of Farmer Equipment Portal
+│       ├── screenshot_booking_modal.png         # High-Definition Screenshot of Booking & Escrow Calculator
+│       └── screenshot_admin_dashboard.png       # High-Definition Screenshot of Super Admin Governance Center
+│
+├── server/                                      # Node.js & Express REST Backend Service
+│   ├── package.json                             # Dependencies (express, cors, jsonwebtoken, bcryptjs)
+│   ├── server.js                                # REST API routes, controllers, middleware & static routing
+│   ├── data/
+│   │   └── store.json                           # Persistent In-Memory & File Store Datastore
+│   └── utils/
+│       └── haversine.js                         # Geodesic Haversine Distance & Transit Duration Calculator
+│
+└── tests/                                       # Comprehensive Algorithmic & Logic Unit Tests
+    ├── haversine.test.js                        # Validates GPS distance computations and transit duration
+    ├── booking.test.js                          # Validates calendar slot collision & double-booking prevention
+    └── commission.test.js                       # Validates zero platform fee financial split & escrow hold</code></pre>
+  </div>
+
+  <div class="grid-2 avoid-break">
+    <div class="card card-primary">
+      <h3 style="color: #15803d; margin-top:0;">Frontend Architecture (<code>index.html</code>)</h3>
+      <p style="font-size: 8.5pt;">
+        Built as an all-in-one Single Page Application (SPA). Contains responsive Tailwind CSS design, full mock state dictionaries, 1-click credential auto-fill, date-range calculators, and real-time toast notification drawer.
+      </p>
+    </div>
+    <div class="card card-accent">
+      <h3 style="color: #0369a1; margin-top:0;">Backend Architecture (<code>server/</code>)</h3>
+      <p style="font-size: 8.5pt;">
+        Modular REST service running on Express 4. Implements double-booking conflict detection, role-based JWT issuance, Haversine proximity calculations, and serves static frontend assets simultaneously on port 5000.
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 4: HOW TO EXECUTE THE PROJECT                        -->
+  <!-- ========================================================= -->
+  <div class="page-break"></div>
+  <h1>🚀 How to Execute the Project (3 Methods)</h1>
+
+  <div class="card card-primary avoid-break">
+    <h2 style="margin-top:0; border:none; padding:0;">Method 1: Instant Browser Evaluation (Zero-Config / Recommended)</h2>
+    <p><b>No runtime compilation, build step, or Node.js installation is required</b> to evaluate the entire platform. The application is completely functional right out of the box in any modern web browser.</p>
+    
+    <ul class="step-list">
+      <li>
+        <div class="step-title">Launch the Frontend in Web Browser</div>
+        <div class="step-desc">Double-click or open <code>index.html</code> located in the root workspace folder in Google Chrome, Microsoft Edge, Mozilla Firefox, or Brave.</div>
+      </li>
+      <li>
+        <div class="step-title">Explore the Public Portal & Geolocation Proximity</div>
+        <div class="step-desc">Test the interactive <b>Search Radius Filter (1–50 km)</b> on the live village network card. The Haversine engine dynamically recalculates distances from Kisan Nagar to adjacent villages.</div>
+      </li>
+      <li>
+        <div class="step-title">Use 1-Click Role Logins</div>
+        <div class="step-desc">Click <b>Login</b> in the header bar. Use the quick <b>Demo Accounts</b> buttons (<code>🌾 Farmer</code>, <code>🚜 Owner</code>, <code>🧑‍🌾 Worker</code>, <code>🏪 Supplier</code>, <code>🛡️ Admin</code>) to auto-fill credentials and enter any role dashboard instantly.</div>
+      </li>
+      <li>
+        <div class="step-title">Test Multi-Language Switching (i18n)</div>
+        <div class="step-desc">Click the language dropdown in the top header and switch between <b>English</b>, <b>Hindi (हिंदी)</b>, and <b>Telugu (తెలుగు)</b>. All navigation, badges, and cards translate instantaneously.</div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card card-accent avoid-break" style="margin-top: 15px;">
+    <h2 style="margin-top:0; border:none; padding:0;">Method 2: Running the Node.js & Express REST API Server</h2>
+    <p>To run the production backend service handling REST requests, persistent JSON storage, and static serving:</p>
+    
+    <ol class="step-list">
+      <li>
+        <div class="step-title">Navigate to the Server Directory</div>
+        <div class="step-desc">Open a terminal or command prompt in the project root and navigate to <code>server</code>:
+          <pre><code>cd server</code></pre>
+        </div>
+      </li>
+      <li>
+        <div class="step-title">Install Required Dependencies</div>
+        <div class="step-desc">Run npm install to configure Express, CORS, and security packages:
+          <pre><code>npm install</code></pre>
+        </div>
+      </li>
+      <li>
+        <div class="step-title">Start the Master REST API Service</div>
+        <div class="step-desc">Execute the start script:
+          <pre><code>npm start</code></pre>
+          <i>Server outputs: <code>🌱 AgriNova Master REST API running on port 5000</code>. Access in browser at <code>http://localhost:5000</code>.</i>
+        </div>
+      </li>
+    </ol>
+
+    <h4 style="font-size: 8.5pt; color: #0f172a; margin-top: 8px;">Core REST Endpoints Overview (<code>/api/v1</code>):</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>HTTP Method</th>
+          <th>Endpoint</th>
+          <th>Description & Business Logic</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>POST</code></td><td><code>/api/v1/auth/login</code></td><td>Authenticates user by email/role and returns mock JWT session.</td></tr>
+        <tr><td><code>GET</code></td><td><code>/api/v1/machinery</code></td><td>Retrieves equipment filtered by category, village, and Haversine distance radius.</td></tr>
+        <tr><td><code>POST</code></td><td><code>/api/v1/machinery</code></td><td>Registers equipment fleet (enforces verified owner status).</td></tr>
+        <tr><td><code>GET</code></td><td><code>/api/v1/workers</code></td><td>Filters verified agricultural labor by skill specialization and village.</td></tr>
+        <tr><td><code>POST</code></td><td><code>/api/v1/bookings</code></td><td>Creates machinery rental, enforces double-booking check, applies 0% platform fee.</td></tr>
+        <tr><td><code>GET</code></td><td><code>/api/v1/admin/analytics</code></td><td>Returns platform GMV throughput, active bookings count, and system audit logs.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card card-amber avoid-break" style="margin-top: 15px;">
+    <h2 style="margin-top:0; border:none; padding:0;">Method 3: Docker & Docker Compose Container Deployment</h2>
+    <p>For containerized, production-parity execution on any machine with Docker installed:</p>
+    <pre><code># Build container image and start container with persistent data volume:
+docker-compose up --build
+
+# To run detached in background:
+docker-compose up -d
+
+# Stop container:
+docker-compose down</code></pre>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 5: VISUAL SCREENSHOTS (LANDING & FARMER)             -->
+  <!-- ========================================================= -->
+  <div class="page-break"></div>
+  <h1>📸 Platform Visual Walkthrough & Screenshots</h1>
+  <p>Actual high-resolution interface views captured directly from the running AgriNova application:</p>
+
+  <div class="screenshot-box avoid-break">
+    <div class="screenshot-header">
+      <span class="screenshot-dot" style="background:#ef4444;"></span>
+      <span class="screenshot-dot" style="background:#f59e0b;"></span>
+      <span class="screenshot-dot" style="background:#10b981;"></span>
+      <span style="margin-left: 8px;">View 1: AgriNova Landing Portal & Live Village Network</span>
+    </div>
+    <img src="assets/images/screenshot_landing.png" alt="AgriNova Landing Page" class="screenshot-img">
+    <div class="screenshot-caption">
+      <b>Figure 1:</b> Public Landing Portal featuring the 0% Platform Fee hero value proposition, multi-language switcher, and the Live Village Network showing GPS geodesic proximity to neighboring settlements.
+    </div>
+  </div>
+
+  <div class="screenshot-box avoid-break">
+    <div class="screenshot-header">
+      <span class="screenshot-dot" style="background:#ef4444;"></span>
+      <span class="screenshot-dot" style="background:#f59e0b;"></span>
+      <span class="screenshot-dot" style="background:#10b981;"></span>
+      <span style="margin-left: 8px;">View 2: Farmer Machinery Marketplace with Relevant Tractor Imagery</span>
+    </div>
+    <img src="assets/images/screenshot_farmer_machinery.png" alt="Farmer Machinery Marketplace" class="screenshot-img">
+    <div class="screenshot-caption">
+      <b>Figure 2:</b> Farmer Machinery Rental Portal displaying authentic, high-resolution tractor imagery (John Deere 5075E 4WD, Mahindra 575 DI, Sonalika Tiger), search radius slider (1–50 km), and verified badges.
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 6: VISUAL SCREENSHOTS (MODAL & ADMIN)                -->
+  <!-- ========================================================= -->
+  <div class="page-break"></div>
+  <h1>📸 Booking Calculator & Governance Screenshots</h1>
+
+  <div class="screenshot-box avoid-break">
+    <div class="screenshot-header">
+      <span class="screenshot-dot" style="background:#ef4444;"></span>
+      <span class="screenshot-dot" style="background:#f59e0b;"></span>
+      <span class="screenshot-dot" style="background:#10b981;"></span>
+      <span style="margin-left: 8px;">View 3: Equipment Booking Modal & Zero Platform Fee Escrow Breakdown</span>
+    </div>
+    <img src="assets/images/screenshot_booking_modal.png" alt="Equipment Booking Modal" class="screenshot-img">
+    <div class="screenshot-caption">
+      <b>Figure 3:</b> Interactive Booking Modal showing date duration calculation, optional operator surcharge, and itemized ledger demonstrating ₹0 platform fee deduction (100% provider payout held in escrow).
+    </div>
+  </div>
+
+  <div class="screenshot-box avoid-break">
+    <div class="screenshot-header">
+      <span class="screenshot-dot" style="background:#ef4444;"></span>
+      <span class="screenshot-dot" style="background:#f59e0b;"></span>
+      <span class="screenshot-dot" style="background:#10b981;"></span>
+      <span style="margin-left: 8px;">View 4: Super Admin Control Center & Audit Ledger</span>
+    </div>
+    <img src="assets/images/screenshot_admin_dashboard.png" alt="Admin Control Center" class="screenshot-img">
+    <div class="screenshot-caption">
+      <b>Figure 4:</b> Super Admin Dashboard displaying real-time Gross Merchandise Volume (GMV), user verification queues, dispute arbitration, and immutable chronological system audit logging.
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 7: CORE ALGORITHMIC LOGIC & MATHEMATICS              -->
+  <!-- ========================================================= -->
+  <div class="page-break"></div>
+  <h1>⚙️ Core Algorithmic Logic & Mathematical Models</h1>
+
+  <div class="card card-primary avoid-break">
+    <h2>1. Geolocation & Haversine Distance Formula (<code>haversine.js</code>)</h2>
+    <p>AgriNova calculates great-circle distance between two village GPS coordinates $(\phi_1, \lambda_1)$ and $(\phi_2, \lambda_2)$ using the <b>Haversine Formula</b>:</p>
+    
+    <div style="background: #ffffff; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-family: 'JetBrains Mono', monospace; font-size: 8pt; margin: 8px 0;">
+      Δφ = (lat2 - lat1) * (π / 180)<br>
+      Δλ = (lon2 - lon1) * (π / 180)<br>
+      a = sin²(Δφ/2) + cos(lat1 * π/180) * cos(lat2 * π/180) * sin²(Δλ/2)<br>
+      c = 2 * atan2(√a, √(1-a))<br>
+      distance_km = 6371 * c  // Earth mean radius R = 6,371 km
+    </div>
+
+    <p style="font-size: 8.5pt;"><b>Tractor Transit Duration Calculation:</b> Assuming average rural machinery speed of $20\text{ km/h}$ plus a $15\text{ minute}$ ($0.25\text{ h}$) preparation buffer:</p>
+    <div style="background: #ffffff; padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; font-family: 'JetBrains Mono', monospace; font-size: 8pt;">
+      transit_hours = (distance_km / 20) + 0.25
+    </div>
+  </div>
+
+  <div class="card card-accent avoid-break" style="margin-top: 14px;">
+    <h2>2. Double-Booking Conflict Prevention Algorithm (<code>booking.test.js</code>)</h2>
+    <p>To prevent scheduling collisions where a single tractor is rented by two different farmers for overlapping dates, AgriNova enforces strict date-interval intersection locks:</p>
+    <div style="background: #ffffff; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-family: 'JetBrains Mono', monospace; font-size: 8pt; margin: 8px 0;">
+      // Conflict condition between requested [reqStart, reqEnd] and existing [bStart, bEnd]:<br>
+      isConflict = (reqStartTime &lt;= existingEndTime) &amp;&amp; (reqEndTime &gt;= existingStartTime);
+    </div>
+    <p style="font-size: 8.5pt;">If a conflict is detected on an active or confirmed booking, the server rejects the transaction with HTTP <code>409 Conflict</code>.</p>
+  </div>
+
+  <div class="card card-amber avoid-break" style="margin-top: 14px;">
+    <h2>3. Zero Platform Fee & Escrow Mechanism (<code>commission.test.js</code>)</h2>
+    <p>AgriNova operates on a <b>0% platform commission policy</b> designed to empower rural equipment providers and agricultural workers:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Financial Component</th>
+          <th>Formula</th>
+          <th>Numerical Example (2-Day Harvester @ ₹2,500/day)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Gross Total Paid by Farmer</td><td><code>dailyRate * days + operatorCost</code></td><td>₹5,000.00</td></tr>
+        <tr><td>Platform Fee Retained</td><td><code>Gross * 0.00 (0% Fee)</code></td><td><b>₹0.00 (Free Community Platform)</b></td></tr>
+        <tr><td>Escrow Initial State</td><td><code>HELD_IN_ESCROW</code></td><td>₹5,000.00 held securely by platform</td></tr>
+        <tr><td>Provider Net Disbursement</td><td><code>100% of Gross Released</code></td><td><b>₹5,000.00 (100% Provider Payout)</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 8: STEP-BY-STEP IMPLEMENTATION PLAN                  -->
+  <!-- ========================================================= -->
+  <div class="page-break"></div>
+  <h1>🗺️ Step-by-Step 5-Phase Implementation Plan</h1>
+  <p>The structured engineering roadmap followed to design, build, test, and deploy the AgriNova platform:</p>
+
+  <div class="card avoid-break">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+      <h3 style="color: #15803d; margin:0;">Phase 1: Foundational Database Architecture & Seed Datastore</h3>
+      <span class="badge badge-green">Completed</span>
+    </div>
+    <p style="font-size: 8.5pt;">• Defined JSON datastore schemas in <code>server/data/store.json</code> for villages, users, machinery, workers, seed catalog, bookings, and audit records.<br>
+    • Established precise GPS coordinates for village cluster: Kisan Nagar (30.7333, 76.7794), Rampur (30.7650, 76.8120), Shampur (30.6920, 76.7350), and Green Valley (30.8100, 76.8600).<br>
+    • Seeded pre-configured demo user accounts across all 5 operational roles.</p>
+  </div>
+
+  <div class="card avoid-break">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+      <h3 style="color: #15803d; margin:0;">Phase 2: Geolocation Engine & Core Marketplace Services</h3>
+      <span class="badge badge-green">Completed</span>
+    </div>
+    <p style="font-size: 8.5pt;">• Implemented the geodesic Haversine distance formula in <code>server/utils/haversine.js</code>.<br>
+    • Added transit time estimations based on machinery speed ($20\text{ km/h}$) and safety buffer.<br>
+    • Engineered dynamic radius filtering (1–50 km) enabling cross-village resource sharing fallback.<br>
+    • Resolved relevant equipment photographic imagery across tractors, harvesters, tillers, and sprayers.</p>
+  </div>
+
+  <div class="card avoid-break">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+      <h3 style="color: #15803d; margin:0;">Phase 3: Multi-Role Portals & Interactive Workflows</h3>
+      <span class="badge badge-green">Completed</span>
+    </div>
+    <p style="font-size: 8.5pt;">• <b>Farmer Portal:</b> Equipment catalog, worker hiring by skill, seed/fertilizer e-commerce cart, and booking tracker.<br>
+    • <b>Owner Portal:</b> Fleet management, availability calendar, inquiry acceptance/declining, and earnings ledger.<br>
+    • <b>Worker Portal:</b> Skill proficiencies, hourly/daily wage rates, duty toggle (<code>Available</code> vs <code>Off-Duty</code>).<br>
+    • <b>Super Admin Center:</b> GMV financial metrics, identity verification queue, dispute arbitration, and audit log.</p>
+  </div>
+
+  <div class="card avoid-break">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+      <h3 style="color: #15803d; margin:0;">Phase 4: Financial Escrow Simulation & Zero Platform Fee Policy</h3>
+      <span class="badge badge-green">Completed</span>
+    </div>
+    <p style="font-size: 8.5pt;">• Engineered state-driven booking lifecycle (<code>Requested</code> &rarr; <code>Confirmed</code> &rarr; <code>In Transit</code> &rarr; <code>Completed</code>).<br>
+    • Built automatic date difference and operator surcharge pricing calculator.<br>
+    • Enforced 0% platform fee deduction guarantee with 100% provider payout held in secure simulated escrow.<br>
+    • Implemented double-booking conflict prevention rejecting overlapping reservations.</p>
+  </div>
+
+  <div class="card avoid-break">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+      <h3 style="color: #15803d; margin:0;">Phase 5: Localization (i18n), Quality Assurance & Containerization</h3>
+      <span class="badge badge-green">Completed</span>
+    </div>
+    <p style="font-size: 8.5pt;">• Built trilingual translation dictionary supporting <b>English</b>, <b>Hindi (हिंदी)</b>, and <b>Telugu (తెలుగు)</b>.<br>
+    • Implemented dark mode / light mode toggle with <code>localStorage</code> persistence.<br>
+    • Authored unit test suites for Haversine math, booking conflicts, and commission splits.<br>
+    • Packaged Docker container and docker-compose orchestration for production deployment.</p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 9: TESTING SUITE & VERIFICATION                      -->
+  <!-- ========================================================= -->
+  <div class="page-break"></div>
+  <h1>🧪 Automated Test Suite & Verification Results</h1>
+  <p>The project contains comprehensive unit tests located in <code>tests/</code> to validate mathematical and business rules:</p>
+
+  <div class="card avoid-break">
+    <h3 style="color: #15803d; margin-top:0;">1. Geolocation & Haversine Tests (<code>tests/haversine.test.js</code>)</h3>
+    <table>
+      <thead>
+        <tr><th>Test Case</th><th>Input Coordinates</th><th>Expected Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Village A &rarr; Village B Distance</td><td>(30.7333, 76.7794) to (30.7650, 76.8120)</td><td>4.5 km (&plusmn;0.5 km)</td><td><span class="badge badge-green">Passed</span></td></tr>
+        <tr><td>Identical Point Distance</td><td>(30.7333, 76.7794) to (30.7333, 76.7794)</td><td>Strictly 0.0 km</td><td><span class="badge badge-green">Passed</span></td></tr>
+        <tr><td>Transit Time Calculation</td><td>20 km distance @ 20 km/h + 0.25h buffer</td><td>1.25 hours (75 min)</td><td><span class="badge badge-green">Passed</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card avoid-break" style="margin-top: 14px;">
+    <h3 style="color: #0369a1; margin-top:0;">2. Double-Booking Conflict Tests (<code>tests/booking.test.js</code>)</h3>
+    <table>
+      <thead>
+        <tr><th>Test Scenario</th><th>Existing Slots</th><th>Requested Slot</th><th>Outcome</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Overlapping Slot (Collision)</td><td>Oct 10 – Oct 12 (mach_01)</td><td>Oct 11 – Oct 13 (mach_01)</td><td><span class="badge badge-green">Conflict Detected (Blocked)</span></td></tr>
+        <tr><td>Adjacent Open Date (No Collision)</td><td>Oct 10 – Oct 12 (mach_01)</td><td>Oct 13 – Oct 14 (mach_01)</td><td><span class="badge badge-green">Permitted (Confirmed)</span></td></tr>
+        <tr><td>Cancelled Slot Reuse</td><td>Oct 20 – Oct 22 (CANCELLED)</td><td>Oct 20 – Oct 22 (mach_01)</td><td><span class="badge badge-green">Permitted (Slot Reopened)</span></td></tr>
+        <tr><td>Distinct Machine Request</td><td>Oct 10 – Oct 12 (mach_01)</td><td>Oct 10 – Oct 12 (mach_02)</td><td><span class="badge badge-green">Permitted (No Cross-Conflict)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card avoid-break" style="margin-top: 14px;">
+    <h3 style="color: #d97706; margin-top:0;">3. Zero Platform Fee Financial Tests (<code>tests/commission.test.js</code>)</h3>
+    <table>
+      <thead>
+        <tr><th>Rental Scenario</th><th>Daily Rate & Duration</th><th>Platform Fee</th><th>Provider Net Payout</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Standard 2-Day Tractor Rental</td><td>₹2,500/day &times; 2 Days = ₹5,000</td><td><b>₹0 (0% Fee)</b></td><td><b>₹5,000 (100% Net Payout)</b></td></tr>
+        <tr><td>3-Day Rental with Operator</td><td>(₹2,000 + ₹500) &times; 3 Days = ₹7,500</td><td><b>₹0 (0% Fee)</b></td><td><b>₹7,500 (100% Net Payout)</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card card-primary avoid-break" style="margin-top: 14px;">
+    <h3 style="color: #15803d; margin-top:0;">Summary Checklist for Project Evaluation</h3>
+    <div class="grid-2" style="font-size: 8.5pt;">
+      <div>✔ Instant execution in any browser (<code>index.html</code>)</div>
+      <div>✔ Authentic tractor & implement photographic imagery</div>
+      <div>✔ Zero platform fee calculation & escrow ledger</div>
+      <div>✔ Multilingual i18n support (English, Hindi, Telugu)</div>
+      <div>✔ 1-Click demo authentication across all 5 roles</div>
+      <div>✔ Full Node.js REST API + Docker containerization</div>
+    </div>
+  </div>
+
+</body>
+</html>

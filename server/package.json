@@ -1,0 +1,38 @@
+{
+  "name": "agrinova-backend-api",
+  "version": "1.0.0",
+  "description": "AgriNova Smart Agricultural Sharing Platform - Node.js, Express & SQLite REST API",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "db:seed": "node db/seed.js",
+    "db:migrate": "node db/seed.js",
+    "db:backup": "node -e \"import('fs').then(fs => { fs.mkdirSync('data/backups', { recursive: true }); const dst = 'data/backups/agrinova_' + Date.now() + '.db'; fs.copyFileSync('data/agrinova.db', dst); console.log('Backup created:', dst); })\"",
+    "db:reset": "node db/seed.js --reset",
+    "db:clean": "node db/seed.js --reset --clean",
+    "test": "node ../tests/run-all.js",
+    "test:db": "node ../tests/database.test.js",
+    "test:geo": "node ../tests/haversine.test.js",
+    "test:booking": "node ../tests/booking.test.js",
+    "test:commission": "node ../tests/commission.test.js",
+    "test:auth": "node ../tests/api.auth.test.js",
+    "test:marketplace": "node ../tests/api.marketplace.test.js",
+    "test:e2e": "node ../tests/api.e2e.test.js",
+    "test:frontend": "node ../tests/frontend.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "sql.js": "^1.10.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "author": "AgriNova Team",
+  "license": "MIT"
+}

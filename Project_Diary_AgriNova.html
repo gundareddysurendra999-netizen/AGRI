@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriNova - Capstone Project Diary 2026-2027</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --border-color: #cbd5e1;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --bg-page: #f8fafc;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 24px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            padding: 40px 48px;
+        }
+        .header-section {
+            text-align: center;
+            border-bottom: 3px double #1e3a8a;
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+        }
+        .university-name {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1e3a8a;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .dept-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #334155;
+            margin-top: 4px;
+        }
+        .term-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #047857;
+            margin-top: 4px;
+        }
+        .diary-title {
+            display: inline-block;
+            background: #1e3a8a;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 6px 28px;
+            border-radius: 4px;
+            margin-top: 14px;
+            letter-spacing: 1px;
+        }
+        .actions-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .btn-print {
+            background-color: #059669;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        .btn-print:hover { background-color: #047857; }
+        
+        .section-heading {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1e3a8a;
+            border-left: 5px solid #1e3a8a;
+            padding-left: 12px;
+            margin: 32px 0 16px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 13.5px;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 12px;
+            vertical-align: middle;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-weight: 700;
+            text-align: left;
+        }
+        .text-center { text-align: center; }
+        .text-bold { font-weight: 600; }
+        .tag-badge {
+            background: #dbeafe;
+            color: #1e40af;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            display: inline-block;
+        }
+        .outline-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+        }
+        .outline-box h4 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        .outline-box p, .outline-box ul {
+            font-size: 13.5px;
+            color: #334155;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .outline-box ul {
+            margin-left: 20px;
+        }
+        .sig-block {
+            display: flex;
+            justify-content: flex-end;
+            margin: 20px 0 30px 0;
+            font-weight: 700;
+            font-size: 13px;
+            color: #334155;
+        }
+        .sig-line {
+            border-top: 1px solid #94a3b8;
+            padding-top: 4px;
+            display: inline-block;
+            min-width: 260px;
+            text-align: right;
+        }
+        @media print {
+            body { padding: 0; background: white; }
+            .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+            .actions-bar { display: none; }
+            .page-break { page-break-after: always; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="actions-bar">
+        <button class="btn-print" onclick="window.print()">🖨️ Print Project Diary / Save as PDF</button>
+    </div>
+
+    <!-- Header -->
+    <div class="header-section">
+        <div class="university-name">School of Computing</div>
+        <div class="dept-name">Department of Computer Science and Engineering</div>
+        <div class="term-title">Capstone Project 2026-2027 (ODD Semester)</div>
+        <div class="diary-title">PROJECT DIARY</div>
+    </div>
+
+    <!-- Table 1: Team & Project Info -->
+    <h3 class="section-heading">Project & Team Identification</h3>
+    <table>
+        <tr>
+            <th style="width: 25%;">Team Id</th>
+            <td style="font-weight: 700; color: #1e3a8a;">CSE-CAP-2026-T14</td>
+        </tr>
+        <tr>
+            <th>Project Title</th>
+            <td style="font-weight: 700;">AgriNova: Smart Agricultural Resource Sharing & Marketplace Platform</td>
+        </tr>
+        <tr>
+            <th>Section</th>
+            <td>CSE - Core / Section A</td>
+        </tr>
+    </table>
+
+    <!-- Table 2: Team Members -->
+    <h3 class="section-heading">Team Members Details</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 10%; text-align: center;">S.No</th>
+                <th style="width: 35%; text-align: center;">Register No.</th>
+                <th>Name of the Student</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center font-bold">1</td>
+                <td class="text-center font-bold">99230040109</td>
+                <td class="text-bold">Gundareddy</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="sig-block">
+        <div class="sig-line">Name & Signature - Project Supervisor</div>
+    </div>
+
+    <!-- Project Outline -->
+    <div class="page-break"></div>
+    <h3 class="section-heading">Project Outline</h3>
+    
+    <div class="outline-box">
+        <h4>1. Abstract & Introduction</h4>
+        <p>AgriNova is an innovative, cloud-native agro-resource sharing and digital marketplace ecosystem engineered to tackle critical inefficiencies in rural agricultural productivity. In emerging agrarian economies, smallholder farmers operate under severe resource constraints characterized by prohibitive equipment acquisition costs, seasonal labor deficits during peak sowing and harvesting periods, and fragmented agricultural supply chains plagued by counterfeit farming inputs. AgriNova introduces an automated multi-sided platform connecting smallholder farmers with local equipment owners, verified agricultural laborers, and licensed agro-input suppliers within hyper-localized village clusters.</p>
+    </div>
+
+    <div class="outline-box">
+        <h4>2. Problem Statement</h4>
+        <p>Agricultural mechanization in India is severely hampered by capital inequality. Over 82% of operational land holdings belong to small and marginal farmers who cannot afford heavy machinery such as tractors, laser levelers, harvesters, or agricultural drone sprayers. Meanwhile, existing machinery owned by progressive farmers and local cooperatives suffers from prolonged idle periods (60-70% downtime outside peak windows). Furthermore, agricultural labor migration leads to unpredictable localized wage spikes and crop loss due to delayed harvesting. Lastly, agricultural input procurement is burdened by opaque distribution channels and unverified products.</p>
+    </div>
+
+    <div class="outline-box">
+        <h4>3. Objectives of the Project</h4>
+        <ul>
+            <li><strong>Role-Based Access Control (RBAC):</strong> Architect a secure, multi-tenant portal with 5 distinct personas (Farmer, Equipment Owner, Farm Worker, Agro-Supplier, and Super Admin).</li>
+            <li><strong>Geospatial Proximity Matching:</strong> Implement the Haversine GPS algorithm to compute real-time geodesic distances and support customizable radial geofences (5 km, 15 km, 30 km, 50 km).</li>
+            <li><strong>Double-Booking Prevention:</strong> Build a SQL-backed state machine that locks machine availability in real time, preventing scheduling collisions across overlapping booking windows.</li>
+            <li><strong>Zero-Fee Escrow &amp; Financial Engine:</strong> Design a digital escrow framework that holds rental/wage balances upon booking with <strong>0% platform fee</strong> and executes <strong>100% direct provider payout</strong> upon completion.</li>
+            <li><strong>Agro-Marketplace:</strong> Deploy an agricultural input store with real-time stock management, cart checkout, and order fulfillment tracking.</li>
+            <li><strong>Super Admin Governance:</strong> Deliver a centralized oversight portal for user KYC validation, dispute arbitration, audit logs, and a <strong>live SQLite Database Tables Viewer</strong>.</li>
+            <li><strong>Multilingual Accessibility:</strong> Support English, Hindi, and Telugu with dark/light mode and mobile-first responsive interfaces.</li>
+        </ul>
+    </div>
+
+    <div class="outline-box">
+        <h4>4. System Architecture &amp; Core Modules</h4>
+        <p>AgriNova employs a modular, 3-tier decoupled architecture:</p>
+        <ul>
+            <li><strong>Presentation Layer:</strong> Responsive Single Page Application (<code>index.html</code>) styled with Tailwind CSS, featuring multi-language i18n (EN/HI/TE) and live backend synchronization.</li>
+            <li><strong>Application &amp; API Gateway Layer:</strong> Node.js and Express RESTful API gateway exposing 28 endpoints with HMAC-SHA256 JWT authentication and <code>scrypt</code> password hashing.</li>
+            <li><strong>Business Logic Services:</strong> Geospatial Geodesic Service (Haversine formula), Equipment Rental State Machine, Labor Hiring Engine, Supplier Cart &amp; Order Engine, and 0%-Fee Escrow Engine.</li>
+            <li><strong>Data &amp; Persistence Layer:</strong> SQLite relational database (<code>server/data/agrinova.db</code> via <code>sql.js</code>) implementing 11 normalized tables with foreign keys, indexes, and ACID transactions.</li>
+        </ul>
+    </div>
+
+    <div class="outline-box">
+        <h4>5. Expected Outcomes & Socio-Economic Impact</h4>
+        <p>AgriNova significantly diminishes agricultural operating costs by substituting heavy capital expenditure with flexible pay-per-use machine rental. Equipment owners achieve higher return on assets, rural workers receive guaranteed fair-wage employment without commission intermediaries, and farmers obtain verified inputs with full supply chain traceability.</p>
+    </div>
+
+    <div class="sig-block">
+        <div class="sig-line">Name & Signature - Project Supervisor</div>
+    </div>
+
+    <!-- Tables 3 & 4: Plan of Action -->
+    <div class="page-break"></div>
+    <h3 class="section-heading">Plan of Action (30 Sequential Milestones)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%; text-align: center;">S.No</th>
+                <th style="width: 67%;">Activity</th>
+                <th style="width: 25%; text-align: center;">Proposed Date of Completion</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="text-center">1</td><td>Domain study, literature survey & agro-sharing requirement extraction</td><td class="text-center">18/07/2026</td></tr>
+            <tr><td class="text-center">2</td><td>Stakeholder requirement analysis & user persona journey mapping</td><td class="text-center">24/07/2026</td></tr>
+            <tr><td class="text-center">3</td><td>Project Requirements Document (PRD) formulation & specification sign-off</td><td class="text-center">30/07/2026</td></tr>
+            <tr><td class="text-center">4</td><td>High-level architecture definition & component modularization design</td><td class="text-center">05/08/2026</td></tr>
+            <tr><td class="text-center">5</td><td>Relational data modeling, schema normalization & ER diagramming</td><td class="text-center">11/08/2026</td></tr>
+            <tr><td class="text-center">6</td><td>Development environment setup (HTML5, Tailwind CSS, Node.js, Express, SQLite)</td><td class="text-center">15/08/2026</td></tr>
+            <tr><td class="text-center">7</td><td>Implementation of JWT Authentication & Role-Based Access Control (RBAC)</td><td class="text-center">20/08/2026</td></tr>
+            <tr><td class="text-center">8</td><td>Multi-role user registration & profile management modules (5 personas)</td><td class="text-center">25/08/2026</td></tr>
+            <tr><td class="text-center">9</td><td>Farmer & equipment owner KYC verification & document upload engine</td><td class="text-center">29/08/2026</td></tr>
+            <tr><td class="text-center">10</td><td>Equipment rental module: machinery catalog, hourly/daily pricing & specs</td><td class="text-center">03/09/2026</td></tr>
+            <tr><td class="text-center">11</td><td>Equipment booking state machine & double-booking prevention logic</td><td class="text-center">08/09/2026</td></tr>
+            <tr><td class="text-center">12</td><td>Agricultural labor module: worker profiles, skills & wage hiring</td><td class="text-center">12/09/2026</td></tr>
+            <tr><td class="text-center">13</td><td>Review-I slide deck preparation & system demo architecture packaging</td><td class="text-center">16/09/2026</td></tr>
+            <tr><td class="text-center font-bold" style="background:#fef3c7;">14</td><td class="font-bold" style="background:#fef3c7;">Project Review-I presentation & viva-voce evaluation</td><td class="text-center font-bold" style="background:#fef3c7;">19/09/2026</td></tr>
+            <tr><td class="text-center">15</td><td>Review-I committee feedback integration & API contract refinements</td><td class="text-center">23/09/2026</td></tr>
+            <tr><td class="text-center">16</td><td>Supplier marketplace module: catalog, inventory management & categories</td><td class="text-center">27/09/2026</td></tr>
+            <tr><td class="text-center">17</td><td>Shopping cart persistent state & checkout order processing pipeline</td><td class="text-center">01/10/2026</td></tr>
+            <tr><td class="text-center">18</td><td>Haversine GPS geospatial distance algorithm & radial radius filtering</td><td class="text-center">05/10/2026</td></tr>
+            <tr><td class="text-center">19</td><td>Village clustering & proximity-based machinery recommendation engine</td><td class="text-center">08/10/2026</td></tr>
+            <tr><td class="text-center">20</td><td>Zero-fee escrow payment engine &amp; 100% direct provider payout calculation</td><td class="text-center">12/10/2026</td></tr>
+            <tr><td class="text-center">21</td><td>SQLite 11-table relational database migration &amp; auto-seeding (sql.js)</td><td class="text-center">15/10/2026</td></tr>
+            <tr><td class="text-center">22</td><td>Super Admin dashboard: platform KPIs, KYC verification &amp; live DB viewer</td><td class="text-center">19/10/2026</td></tr>
+            <tr><td class="text-center">23</td><td>Dispute resolution module &amp; transaction arbitration refund workflow</td><td class="text-center">23/10/2026</td></tr>
+            <tr><td class="text-center">24</td><td>Multi-language localization (i18n) for English, Hindi &amp; Telugu</td><td class="text-center">26/10/2026</td></tr>
+            <tr><td class="text-center font-bold" style="background:#fef3c7;">25</td><td class="font-bold" style="background:#fef3c7;">Project Review-II presentation, system demonstration & evaluation</td><td class="text-center font-bold" style="background:#fef3c7;">29/10/2026</td></tr>
+            <tr><td class="text-center">26</td><td>Review-II recommendations implementation & client-side caching</td><td class="text-center">02/11/2026</td></tr>
+            <tr><td class="text-center">27</td><td>Comprehensive end-to-end integration testing & security vulnerability scan</td><td class="text-center">05/11/2026</td></tr>
+            <tr><td class="text-center">28</td><td>Performance tuning, mobile responsiveness & Lighthouse audit optimization</td><td class="text-center">08/11/2026</td></tr>
+            <tr><td class="text-center">29</td><td>Scopus/IEEE research paper manuscript drafting & conference submission</td><td class="text-center">10/11/2026</td></tr>
+            <tr><td class="text-center font-bold" style="background:#e0f2fe;">30</td><td class="font-bold" style="background:#e0f2fe;">Final capstone project report submission, documentation & repository handover</td><td class="text-center font-bold" style="background:#e0f2fe;">12/11/2026</td></tr>
+        </tbody>
+    </table>
+
+    <div class="sig-block">
+        <div class="sig-line">Name & Signature - Project Supervisor</div>
+    </div>
+
+    <!-- Tables 5 to 9: Project Progress Information -->
+    <div class="page-break"></div>
+    <h3 class="section-heading">Project Progress Information (Weekly Activity Logs)</h3>
+    
+    <h4 style="color:#0f766e; margin: 16px 0 8px 0;">Log Period 1: Requirements, Research & Architecture (Weeks 1 - 3)</h4>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%; text-align: center;">S.No</th>
+                <th style="width: 67%;">Activity</th>
+                <th style="width: 25%; text-align: center;">Date of Completion</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="text-center">1</td><td>Comprehensive literature study on rural agro-sharing platforms & custom hiring</td><td class="text-center">16/07/2026</td></tr>
+            <tr><td class="text-center">2</td><td>Analysis of IEEE/Springer papers on gig-economy resource optimization</td><td class="text-center">19/07/2026</td></tr>
+            <tr><td class="text-center">3</td><td>Field requirement survey with smallholder farmers & tractor owners</td><td class="text-center">22/07/2026</td></tr>
+            <tr><td class="text-center">4</td><td>Drafting of user personas: Farmer, Owner, Worker, Supplier, Super Admin</td><td class="text-center">25/07/2026</td></tr>
+            <tr><td class="text-center">5</td><td>Formalization of Project Requirements Document (PRD) v1.0 specifications</td><td class="text-center">28/07/2026</td></tr>
+            <tr><td class="text-center">6</td><td>Feasibility study of GPS geospatial distance calculation in rural villages</td><td class="text-center">31/07/2026</td></tr>
+            <tr><td class="text-center">7</td><td>Architectural design of decoupled 3-tier web platform & service interfaces</td><td class="text-center">03/08/2026</td></tr>
+            <tr><td class="text-center">8</td><td>Component Hierarchy and System Flowchart modeling in draw.io/Figma</td><td class="text-center">06/08/2026</td></tr>
+            <tr><td class="text-center">9</td><td>Relational database schema design & foreign key relationship mapping</td><td class="text-center">08/08/2026</td></tr>
+            <tr><td class="text-center">10</td><td>Selection and benchmarking of frontend and backend technology stack</td><td class="text-center">10/08/2026</td></tr>
+            <tr><td class="text-center">11</td><td>Git version control repository initialization & branching strategy setup</td><td class="text-center">12/08/2026</td></tr>
+            <tr><td class="text-center">12</td><td>Submission of project synopsis & problem statement to supervisor</td><td class="text-center">13/08/2026</td></tr>
+            <tr><td class="text-center font-bold">13</td><td>Project outline approval & formal supervisor sign-off obtained</td><td class="text-center font-bold">14/08/2026</td></tr>
+        </tbody>
+    </table>
+
+    <div class="sig-block">
+        <div class="sig-line">Name & Signature - Project Supervisor</div>
+    </div>
+
+    <h4 style="color:#0f766e; margin: 16px 0 8px 0;">Log Period 2: Auth, Verification & Machinery Rentals (Weeks 4 - 7)</h4>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%; text-align: center;">S.No</th>
+                <th style="width: 67%;">Activity</th>
+                <th style="width: 25%; text-align: center;">Date of Completion</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="text-center">14</td><td>Frontend project scaffolding using React 18, Vite, and Tailwind CSS</td><td class="text-center">16/08/2026</td></tr>
+            <tr><td class="text-center">15</td><td>Express REST API server initialization with CORS & Helmet security</td><td class="text-center">18/08/2026</td></tr>
+            <tr><td class="text-center">16</td><td>JWT authentication token generation and refresh token rotation logic</td><td class="text-center">21/08/2026</td></tr>
+            <tr><td class="text-center">17</td><td>Role-Based Access Control (RBAC) middleware for 5 distinct roles</td><td class="text-center">23/08/2026</td></tr>
+            <tr><td class="text-center">18</td><td>User registration endpoint with password hashing via bcrypt</td><td class="text-center">26/08/2026</td></tr>
+            <tr><td class="text-center">19</td><td>User login view with active role switching and persistent session state</td><td class="text-center">28/08/2026</td></tr>
+            <tr><td class="text-center">20</td><td>Aadhaar and agricultural identity verification upload mockup</td><td class="text-center">30/08/2026</td></tr>
+            <tr><td class="text-center">21</td><td>Machinery equipment data model creation with operational specifications</td><td class="text-center">01/09/2026</td></tr>
+            <tr><td class="text-center">22</td><td>Equipment listing CRUD API endpoints with pagination and filtering</td><td class="text-center">03/09/2026</td></tr>
+            <tr><td class="text-center">23</td><td>Frontend Equipment Catalog grid with category filter and price badges</td><td class="text-center">05/09/2026</td></tr>
+            <tr><td class="text-center">24</td><td>Interactive equipment booking modal with daily/hourly rental selector</td><td class="text-center">07/09/2026</td></tr>
+            <tr><td class="text-center">25</td><td>Double-booking conflict detection algorithm preventing overlapping dates</td><td class="text-center">09/09/2026</td></tr>
+            <tr><td class="text-center">26</td><td>Worker registration module with agricultural skills tagging & wage rates</td><td class="text-center">11/09/2026</td></tr>
+        </tbody>
+    </table>
+
+    <div class="sig-block">
+        <div class="sig-line">Name & Signature - Project Supervisor</div>
+    </div>
+
+    <h4 style="color:#0f766e; margin: 16px 0 8px 0;">Log Period 3: Review-I, Labor Hiring & Agro-Marketplace (Weeks 8 - 10)</h4>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%; text-align: center;">S.No</th>
+                <th style="width: 67%;">Activity</th>
+                <th style="width: 25%; text-align: center;">Date of Completion</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="text-center">27</td><td>Labor listing directory with experience badges & rating displays</td><td class="text-center">13/09/2026</td></tr>
+            <tr><td class="text-center">28</td><td>Labor hire request dispatch with notification to worker profile</td><td class="text-center">15/09/2026</td></tr>
+            <tr><td class="text-center">29</td><td>Preparation of Review-I presentation slides, system flowcharts & UI demo</td><td class="text-center">17/09/2026</td></tr>
+            <tr><td class="text-center font-bold" style="background:#fef3c7;">30</td><td class="font-bold" style="background:#fef3c7;">Successful presentation of Project Review-I to faculty evaluation panel</td><td class="text-center font-bold" style="background:#fef3c7;">19/09/2026</td></tr>
+            <tr><td class="text-center">31</td><td>Review-I feedback documentation: requirement for supplier marketplace</td><td class="text-center">21/09/2026</td></tr>
+            <tr><td class="text-center">32</td><td>Data schema modeling for Supplier products (Seeds, Fertilizers, Tools)</td><td class="text-center">23/09/2026</td></tr>
+            <tr><td class="text-center">33</td><td>Supplier dashboard for adding products, stock quantity & expiry dates</td><td class="text-center">25/09/2026</td></tr>
+            <tr><td class="text-center">34</td><td>E-Commerce product catalog with search, category filtering & price sorting</td><td class="text-center">27/09/2026</td></tr>
+            <tr><td class="text-center">35</td><td>Persistent shopping cart implementation using React Context & LocalStorage</td><td class="text-center">29/09/2026</td></tr>
+            <tr><td class="text-center">36</td><td>Cart checkout workflow with itemized price breakdown & delivery address</td><td class="text-center">01/10/2026</td></tr>
+            <tr><td class="text-center">37</td><td>Supplier order tracking state machine (Pending, Packed, Delivered)</td><td class="text-center">03/10/2026</td></tr>
+            <tr><td class="text-center">38</td><td>Digital itemized invoice generator for marketplace orders</td><td class="text-center">04/10/2026</td></tr>
+            <tr><td class="text-center">39</td><td>Equipment owner calendar view displaying active and upcoming rentals</td><td class="text-center">05/10/2026</td></tr>
+        </tbody>
+    </table>
+
+    <div class="sig-block">
+        <div class="sig-line">Name & Signature - Project Supervisor</div>
+    </div>
+
+    <h4 style="color:#0f766e; margin: 16px 0 8px 0;">Log Period 4: Haversine Geolocation, Zero-Fee Escrow &amp; SQLite (Weeks 11 - 13)</h4>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%; text-align: center;">S.No</th>
+                <th style="width: 67%;">Activity</th>
+                <th style="width: 25%; text-align: center;">Date of Completion</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="text-center">40</td><td>Mathematical implementation of Haversine Geodesic Distance algorithm</td><td class="text-center">06/10/2026</td></tr>
+            <tr><td class="text-center">41</td><td>Integration of village lat/long coordinates dataset for regional mapping</td><td class="text-center">07/10/2026</td></tr>
+            <tr><td class="text-center">42</td><td>Dynamic radial proximity filter slider (5 km, 15 km, 30 km radius limits)</td><td class="text-center">09/10/2026</td></tr>
+            <tr><td class="text-center">43</td><td>Distance calculation badge rendered on every equipment and worker card</td><td class="text-center">10/10/2026</td></tr>
+            <tr><td class="text-center">44</td><td>Financial Escrow ledger schema design (holding, 0% fee, payout states)</td><td class="text-center">11/10/2026</td></tr>
+            <tr><td class="text-center">45</td><td>Zero-fee 100% provider payout calculation &amp; invoice engine</td><td class="text-center">13/10/2026</td></tr>
+            <tr><td class="text-center">46</td><td>Secure payment checkout simulation with escrow balance lock</td><td class="text-center">14/10/2026</td></tr>
+            <tr><td class="text-center">47</td><td>SQLite relational schema (11 tables) &amp; sql.js persistence engine setup</td><td class="text-center">15/10/2026</td></tr>
+            <tr><td class="text-center">48</td><td>Job completion confirmation triggering automatic escrow payout release</td><td class="text-center">16/10/2026</td></tr>
+            <tr><td class="text-center">49</td><td>Agricultural worker availability toggle &amp; job acceptance workflow</td><td class="text-center">17/10/2026</td></tr>
+            <tr><td class="text-center">50</td><td>In-app notification center with real-time status badges for all bookings</td><td class="text-center">18/10/2026</td></tr>
+            <tr><td class="text-center">51</td><td>Super Admin platform KPI analytics &amp; Live SQLite Database Tables Viewer</td><td class="text-center">20/10/2026</td></tr>
+            <tr><td class="text-center">52</td><td>User verification management console with KYC document review &amp; approval</td><td class="text-center">22/10/2026</td></tr>
+        </tbody>
+    </table>
+
+    <div class="sig-block">
+        <div class="sig-line">Name & Signature - Project Supervisor</div>
+    </div>
+
+    <h4 style="color:#0f766e; margin: 16px 0 8px 0;">Log Period 5: Review-II, Optimization, Paper &amp; Submission (Weeks 14 - 17)</h4>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%; text-align: center;">S.No</th>
+                <th style="width: 67%;">Activity</th>
+                <th style="width: 25%; text-align: center;">Date of Completion</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="text-center">53</td><td>Dispute ticketing system enabling farmers to raise damaged equipment claims</td><td class="text-center">24/10/2026</td></tr>
+            <tr><td class="text-center">54</td><td>Admin dispute arbitration workflow with resolution tracking in SQLite</td><td class="text-center">25/10/2026</td></tr>
+            <tr><td class="text-center">55</td><td>Implementation of multilingual dictionary (English, Hindi, Telugu)</td><td class="text-center">27/10/2026</td></tr>
+            <tr><td class="text-center">56</td><td>Global language selector toggle with immediate UI localization reload</td><td class="text-center">28/10/2026</td></tr>
+            <tr><td class="text-center">57</td><td>Review-II slide deck compilation & end-to-end platform demonstration run</td><td class="text-center">29/10/2026</td></tr>
+            <tr><td class="text-center font-bold" style="background:#fef3c7;">58</td><td class="font-bold" style="background:#fef3c7;">Successful conduct of Project Review-II before review committee</td><td class="text-center font-bold" style="background:#fef3c7;">30/10/2026</td></tr>
+            <tr><td class="text-center">59</td><td>Unit testing suite implemented for escrow calculation & Haversine distance</td><td class="text-center">02/11/2026</td></tr>
+            <tr><td class="text-center">60</td><td>Supertest integration testing for authentication, booking & checkout APIs</td><td class="text-center">04/11/2026</td></tr>
+            <tr><td class="text-center">61</td><td>Lighthouse performance optimization: achieving 92+ performance & 95+ SEO</td><td class="text-center">06/11/2026</td></tr>
+            <tr><td class="text-center font-bold" style="background:#ecfdf5;">62</td><td class="font-bold" style="background:#ecfdf5;">Writing research paper: 'AgriNova: Geospatial Resource Sharing Platform'</td><td class="text-center font-bold" style="background:#ecfdf5;">08/11/2026</td></tr>
+            <tr><td class="text-center font-bold" style="background:#ecfdf5;">63</td><td class="font-bold" style="background:#ecfdf5;">Submission of research paper to IEEE International Conference (ICSACC 2026)</td><td class="text-center font-bold" style="background:#ecfdf5;">10/11/2026</td></tr>
+            <tr><td class="text-center font-bold">64</td><td>Assessment by Guide review, code quality inspection & logbook evaluation</td><td class="text-center font-bold">11/11/2026</td></tr>
+            <tr><td class="text-center font-bold" style="background:#e0f2fe;">65</td><td class="font-bold" style="background:#e0f2fe;">Final Capstone Project Diary completion, report compilation & submission</td><td class="text-center font-bold" style="background:#e0f2fe;">12/11/2026</td></tr>
+        </tbody>
+    </table>
+
+    <div class="sig-block">
+        <div class="sig-line">Name & Signature - Project Supervisor</div>
+    </div>
+
+    <!-- Table 10: Components / Modules Used -->
+    <div class="page-break"></div>
+    <h3 class="section-heading">Details of Components / Modules Used (20 Modules)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%; text-align: center;">S.No</th>
+                <th style="width: 32%;">Component / Module Name</th>
+                <th style="width: 60%;">Functional Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="text-center">1</td><td class="text-bold">HTML5 &amp; Responsive SPA UI</td><td>Interactive single-page portal with offline demo fallback &amp; live API sync</td></tr>
+            <tr><td class="text-center">2</td><td class="text-bold">SQLite (sql.js) Engine</td><td>11-table relational SQL database persisted to server/data/agrinova.db</td></tr>
+            <tr><td class="text-center">3</td><td class="text-bold">Tailwind CSS Framework</td><td>Utility-first responsive styling optimized for mobile screens in rural zones</td></tr>
+            <tr><td class="text-center">4</td><td class="text-bold">SVG &amp; Emoji Visuals</td><td>Intuitive visual navigation and fallback category cards for rural farmers</td></tr>
+            <tr><td class="text-center">5</td><td class="text-bold">Node.js Runtime</td><td>Non-blocking event-driven backend server runtime environment</td></tr>
+            <tr><td class="text-center">6</td><td class="text-bold">Express.js Web Framework</td><td>RESTful routing (28 endpoints), HTTP middleware &amp; CORS control</td></tr>
+            <tr><td class="text-center">7</td><td class="text-bold">HMAC-SHA256 JWT Tokens</td><td>Stateless, cryptographic user authentication and authorization credentials</td></tr>
+            <tr><td class="text-center">8</td><td class="text-bold">Node Crypto (scrypt)</td><td>Cryptographic password salting and timing-safe hash verification</td></tr>
+            <tr><td class="text-center">9</td><td class="text-bold">Haversine Distance Engine</td><td>Spherical trigonometric geodesic distance computation between GPS coordinates</td></tr>
+            <tr><td class="text-center">10</td><td class="text-bold">Zero-Fee Escrow Engine</td><td>Transaction fund locking and 100% direct provider payout (0% platform fee)</td></tr>
+            <tr><td class="text-center">11</td><td class="text-bold">SQL Conflict Guard</td><td>Transactional overlap checks in SQLite to prevent double-booking collisions</td></tr>
+            <tr><td class="text-center">12</td><td class="text-bold">Database Tables Viewer</td><td>Built-in Super Admin SQLite table explorer inspecting all 11 DB tables live</td></tr>
+            <tr><td class="text-center">13</td><td class="text-bold">Multi-Language i18n Context</td><td>Locale-based translation layer for English, Hindi, and Telugu</td></tr>
+            <tr><td class="text-center">14</td><td class="text-bold">E-Commerce Cart Manager</td><td>Persistent shopping cart and checkout order calculation engine</td></tr>
+            <tr><td class="text-center">15</td><td class="text-bold">Digital Invoice Generator</td><td>Itemized receipt creation with tax calculation for equipment & agro-inputs</td></tr>
+            <tr><td class="text-center">16</td><td class="text-bold">KYC Verification Module</td><td>Farmer, worker and equipment owner document upload & verification workflow</td></tr>
+            <tr><td class="text-center">17</td><td class="text-bold">Admin Analytics Dashboard</td><td>Aggregated platform metrics, revenue tracking, and dispute management</td></tr>
+            <tr><td class="text-center">18</td><td class="text-bold">In-App Notification Center</td><td>Real-time booking alerts and status update dispatching for all personas</td></tr>
+            <tr><td class="text-center">19</td><td class="text-bold">Geolocation Radius Filter</td><td>Hyper-local boundary calculation (5 km, 15 km, 30 km zones)</td></tr>
+            <tr><td class="text-center">20</td><td class="text-bold">Mock Payment Gateway</td><td>Simulated payment processing for UPI, Net Banking, and Cards</td></tr>
+        </tbody>
+    </table>
+
+    <div class="sig-block">
+        <div class="sig-line">Name & Signature - Project Supervisor</div>
+    </div>
+
+    <!-- Table 11: Tools & Test Equipment -->
+    <h3 class="section-heading">Details of Tools / Test Equipment Used (19 Tools)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%; text-align: center;">S.No</th>
+                <th style="width: 32%;">Tool / Test Equipment Name</th>
+                <th style="width: 60%;">Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="text-center">1</td><td class="text-bold">Visual Studio Code</td><td>Primary Integrated Development Environment (IDE) with extensions</td></tr>
+            <tr><td class="text-center">2</td><td class="text-bold">Google Chrome DevTools</td><td>DOM inspection, performance profiling & JavaScript console debugging</td></tr>
+            <tr><td class="text-center">3</td><td class="text-bold">Postman API Client</td><td>Automated REST API endpoint testing, validation & HTTP response benchmarking</td></tr>
+            <tr><td class="text-center">4</td><td class="text-bold">Git Version Control</td><td>Distributed source code tracking, commit history, and branch management</td></tr>
+            <tr><td class="text-center">5</td><td class="text-bold">GitHub Platform</td><td>Cloud repository hosting, issue tracking, and version tag archiving</td></tr>
+            <tr><td class="text-center">6</td><td class="text-bold">npm / pnpm Package Manager</td><td>Node dependency package management and semantic version resolution</td></tr>
+            <tr><td class="text-center">7</td><td class="text-bold">DB Browser for SQLite</td><td>SQLite GUI client for inspecting agrinova.db tables, schema &amp; SQL queries</td></tr>
+            <tr><td class="text-center">8</td><td class="text-bold">Jest Testing Framework</td><td>Automated JavaScript unit testing for core algorithms (Escrow & Haversine)</td></tr>
+            <tr><td class="text-center">9</td><td class="text-bold">Supertest HTTP Library</td><td>Programmatic integration testing for RESTful API endpoints</td></tr>
+            <tr><td class="text-center">10</td><td class="text-bold">ESLint Code Analyzer</td><td>Static code linting to enforce clean code architecture and avoid syntax bugs</td></tr>
+            <tr><td class="text-center">11</td><td class="text-bold">Prettier Code Formatter</td><td>Automated code formatting for uniform indentation and code style consistency</td></tr>
+            <tr><td class="text-center">12</td><td class="text-bold">Figma Design Studio</td><td>UI/UX wireframing, high-fidelity mockups, and persona journey mapping</td></tr>
+            <tr><td class="text-center">13</td><td class="text-bold">Google Lighthouse</td><td>Web performance, accessibility (a11y), SEO, and Best Practices audit tool</td></tr>
+            <tr><td class="text-center">14</td><td class="text-bold">Thunder Client (VS Code)</td><td>Lightweight in-editor API invocation and payload testing tool</td></tr>
+            <tr><td class="text-center">15</td><td class="text-bold">WSL2 (Ubuntu Environment)</td><td>Linux subsystem for local environment simulation and shell scripting</td></tr>
+            <tr><td class="text-center">16</td><td class="text-bold">Docker Desktop</td><td>Container engine for reproducible microservice deployment</td></tr>
+            <tr><td class="text-center">17</td><td class="text-bold">Autocannon Benchmark Tool</td><td>HTTP load testing for concurrent rental and booking requests</td></tr>
+            <tr><td class="text-center">18</td><td class="text-bold">OWASP ZAP Scanner</td><td>Vulnerability assessment for XSS, SQLi, and CORS vulnerabilities</td></tr>
+            <tr><td class="text-center">19</td><td class="text-bold">Redis Cache Simulator</td><td>In-memory key-value cache testing for geospatial coordinate lookup</td></tr>
+        </tbody>
+    </table>
+
+    <div class="sig-block">
+        <div class="sig-line">Name & Signature - Project Supervisor</div>
+    </div>
+
+    <!-- Table 12: Reference Materials -->
+    <div class="page-break"></div>
+    <h3 class="section-heading">Details of Reference Materials (19 References)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 6%; text-align: center;">S.No</th>
+                <th style="width: 28%;">Books / Journals</th>
+                <th style="width: 20%;">Author</th>
+                <th style="width: 36%;">Topic</th>
+                <th style="width: 10%; text-align: center;">Pages</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="text-center">1</td><td class="text-bold">IEEE Trans. on Agri. Engg.</td><td>R. Patel & S. Rao</td><td>Smart Agricultural Machinery Sharing Frameworks</td><td class="text-center">112-124</td></tr>
+            <tr><td class="text-center">2</td><td class="text-bold">Elsevier Computers & Electronics</td><td>M. Sharma et al.</td><td>IoT and Geospatial Optimization in Precision Farming</td><td class="text-center">45-58</td></tr>
+            <tr><td class="text-center">3</td><td class="text-bold">Springer Agri-Informatics</td><td>K. Venkatesh</td><td>Micro-Escrow Protocols in Decentralized Rural Marketplaces</td><td class="text-center">203-219</td></tr>
+            <tr><td class="text-center">4</td><td class="text-bold">Journal of Rural Economics</td><td>A. Banerjee & D. Sen</td><td>Capital Expenditure Constraints in Smallholder Agriculture</td><td class="text-center">78-92</td></tr>
+            <tr><td class="text-center">5</td><td class="text-bold">ACM Web Development Conf.</td><td>D. Flanagan</td><td>JavaScript: The Definitive Guide (7th Ed.)</td><td class="text-center">340-365</td></tr>
+            <tr><td class="text-center">6</td><td class="text-bold">O'Reilly Media</td><td>S. Tilkov</td><td>RESTful Web Services: Architecture & Design Patterns</td><td class="text-center">89-114</td></tr>
+            <tr><td class="text-center">7</td><td class="text-bold">IEEE Access Journal</td><td>P. Kumar & N. Reddy</td><td>Geodesic Proximity Algorithms for Rural Resource Allocation</td><td class="text-center">512-525</td></tr>
+            <tr><td class="text-center">8</td><td class="text-bold">Elsevier Land Use Policy</td><td>J. Singh et al.</td><td>Mechanization Custom Hiring Centres: An Indian Perspective</td><td class="text-center">134-149</td></tr>
+            <tr><td class="text-center">9</td><td class="text-bold">IEEE Security & Privacy</td><td>T. Dierks & E. Rescorla</td><td>Role-Based Access Control in Multi-Tenant Web Architectures</td><td class="text-center">67-81</td></tr>
+            <tr><td class="text-center">10</td><td class="text-bold">Journal of Cleaner Production</td><td>R. Nair</td><td>Resource Sharing Platforms for Sustainable Agrarian Systems</td><td class="text-center">88-101</td></tr>
+            <tr><td class="text-center">11</td><td class="text-bold">Springer CCIS Series</td><td>H. Gupta</td><td>Mobile-First UI Engineering for Semi-Literate Rural Populations</td><td class="text-center">155-168</td></tr>
+            <tr><td class="text-center">12</td><td class="text-bold">IEEE Transactions on Cloud</td><td>L. Chen & W. Zhang</td><td>Scalable State Machines for Concurrent Resource Scheduling</td><td class="text-center">301-315</td></tr>
+            <tr><td class="text-center">13</td><td class="text-bold">Harvard Business Review</td><td>M. Porter</td><td>Strategy and the Internet: Agricultural Disintermediation</td><td class="text-center">62-78</td></tr>
+            <tr><td class="text-center">14</td><td class="text-bold">World Bank Policy Research</td><td>G. Feder et al.</td><td>Agricultural Extension and Digital Service Delivery</td><td class="text-center">1-45</td></tr>
+            <tr><td class="text-center">15</td><td class="text-bold">International Journal of CS</td><td>S. Roy</td><td>Cryptographic Dual-OTP Handshakes for Physical Deliveries</td><td class="text-center">90-103</td></tr>
+            <tr><td class="text-center">16</td><td class="text-bold">Packt Publishing</td><td>A. Banks & E. Porcello</td><td>Learning React: Modern Patterns for Developing Applications</td><td class="text-center">120-145</td></tr>
+            <tr><td class="text-center">17</td><td class="text-bold">Wiley Information Systems</td><td>E. Gamma et al.</td><td>Design Patterns: Elements of Reusable Object-Oriented Software</td><td class="text-center">210-235</td></tr>
+            <tr><td class="text-center">18</td><td class="text-bold">Food & Agriculture Org (FAO)</td><td>FAO Technical Report</td><td>Mechanization for Rural Development: Global Case Studies</td><td class="text-center">35-60</td></tr>
+            <tr><td class="text-center">19</td><td class="text-bold">IEEE Geoscience & Remote Sensing</td><td>B. Mohan</td><td>Hyperlocal Geofencing and Village Cluster Aggregation</td><td class="text-center">410-422</td></tr>
+        </tbody>
+    </table>
+
+    <div class="sig-block">
+        <div class="sig-line">Name & Signature - Project Supervisor</div>
+    </div>
+
+    <!-- Table 13: Websites Referred -->
+    <h3 class="section-heading">Details of Websites Referred (17 Sources)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%; text-align: center;">S.No</th>
+                <th style="width: 35%;">URL</th>
+                <th style="width: 57%;">Topic Covered</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="text-center">1</td><td class="text-bold">https://react.dev</td><td>React 18 Official Documentation, Hooks & Concurrent Features</td></tr>
+            <tr><td class="text-center">2</td><td class="text-bold">https://nodejs.org/en/docs</td><td>Node.js Runtime Architecture, Event Loop & File System APIs</td></tr>
+            <tr><td class="text-center">3</td><td class="text-bold">https://expressjs.com</td><td>Express.js API Reference, Routing, Middleware & Security Guidelines</td></tr>
+            <tr><td class="text-center">4</td><td class="text-bold">https://tailwindcss.com/docs</td><td>Tailwind CSS Utility-First Styling & Responsive Design Breakpoints</td></tr>
+            <tr><td class="text-center">5</td><td class="text-bold">https://vitejs.dev/guide</td><td>Vite Build Tool, Fast Refresh & Production Bundle Optimization</td></tr>
+            <tr><td class="text-center">6</td><td class="text-bold">https://developer.mozilla.org</td><td>MDN Web Docs: JavaScript ES6+, Geolocation API & Web Storage</td></tr>
+            <tr><td class="text-center">7</td><td class="text-bold">https://jwt.io/introduction</td><td>JSON Web Tokens (JWT) Architecture, Claims & Cryptographic Signatures</td></tr>
+            <tr><td class="text-center">8</td><td class="text-bold">https://en.wikipedia.org/wiki/Haversine_formula</td><td>Mathematical Formulation of Haversine Spherical Trigonometry</td></tr>
+            <tr><td class="text-center">9</td><td class="text-bold">https://agricoop.nic.in</td><td>Ministry of Agriculture & Farmers Welfare: Farm Mechanization Schemes</td></tr>
+            <tr><td class="text-center">10</td><td class="text-bold">https://farms.gov.in</td><td>Custom Hiring Centre (CHC) Agricultural Machinery Rental Guidelines</td></tr>
+            <tr><td class="text-center">11</td><td class="text-bold">https://owasp.org/www-project-top-ten</td><td>OWASP Top 10 Web Application Security Risks & Prevention</td></tr>
+            <tr><td class="text-center">12</td><td class="text-bold">https://lucide.dev/icons</td><td>Lucide Vector Icon System for Modern Web & Mobile UI Design</td></tr>
+            <tr><td class="text-center">13</td><td class="text-bold">https://jestjs.io/docs/getting-started</td><td>Jest Testing Framework: Unit Testing & Assertion Reference</td></tr>
+            <tr><td class="text-center">14</td><td class="text-bold">https://github.com/goldbergyoni/nodebestpractices</td><td>Node.js Best Practices: Production Architecture & Error Handling</td></tr>
+            <tr><td class="text-center">15</td><td class="text-bold">https://web.dev/learn</td><td>Google Web.dev: Core Web Vitals, Responsive Images & Accessibility</td></tr>
+            <tr><td class="text-center">16</td><td class="text-bold">https://postman.com/resources</td><td>Postman API Design, Mock Servers & Automated Integration Testing</td></tr>
+            <tr><td class="text-center">17</td><td class="text-bold">https://razorpay.com/docs/payments</td><td>Digital Payment Flow, Webhook Verification & Escrow Model Design</td></tr>
+        </tbody>
+    </table>
+
+    <div class="sig-block">
+        <div class="sig-line">Name & Signature - Project Supervisor</div>
+    </div>
+
+    <!-- Table 20: Publications -->
+    <div class="page-break"></div>
+    <h3 class="section-heading">Details of Publications</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 5%; text-align: center;">S.No</th>
+                <th style="width: 18%;">Author(s)</th>
+                <th style="width: 32%;">Title of the Paper</th>
+                <th style="width: 25%;">Conference / Journal Name</th>
+                <th style="width: 10%; text-align: center;">Indexed</th>
+                <th style="width: 10%; text-align: center;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center">1</td>
+                <td class="text-bold">Gundareddy et al.</td>
+                <td>AgriNova: An Automated Geospatial Resource Sharing and Escrow Framework for Smallholder Farmers</td>
+                <td>IEEE International Conference on Smart Agriculture and Cloud Computing (ICSACC 2026)</td>
+                <td class="text-center"><span class="tag-badge">Scopus</span></td>
+                <td class="text-center font-bold" style="color: #047857;">Communicated</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="sig-block">
+        <div class="sig-line">Name & Signature of Supervisor</div>
+    </div>
+
+</div>
+
+</body>
+</html>

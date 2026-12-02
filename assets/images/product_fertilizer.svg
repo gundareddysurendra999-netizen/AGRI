@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+  <defs><linearGradient id="pbg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dbeafe"/><stop offset="100%" stop-color="#93c5fd"/></linearGradient></defs>
+  <rect width="400" height="260" fill="url(#pbg3)"/>
+  <rect x="125" y="45" width="150" height="170" rx="18" fill="#ffffff" stroke="#1d4ed8" stroke-width="4"/>
+  <rect x="145" y="65" width="110" height="32" rx="8" fill="#1e40af"/>
+  <text x="200" y="86" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff">FERTILIZER</text>
+  <text x="200" y="150" text-anchor="middle" font-size="52">🧪</text>
+  <text x="200" y="195" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e3a8a">BALANCED NUTRITION</text>
+</svg>
